@@ -1,0 +1,1 @@
+var e=`/api/logo.png`;export{e as t};

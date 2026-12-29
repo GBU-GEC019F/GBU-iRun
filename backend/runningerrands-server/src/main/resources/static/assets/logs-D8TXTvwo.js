@@ -1,0 +1,1 @@
+import{r as e}from"./index-BAg3-6p9.js";function t(t){return e({url:`/admin/logs`,method:`get`,params:t})}export{t};

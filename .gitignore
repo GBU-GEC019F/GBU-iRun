@@ -1,0 +1,66 @@
+# ===== Node / Frontend =====
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Java / Maven =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+
+# ===== uni-app =====
+unpackage/
+
+# ===== IDE =====
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ===== Sensitive Config =====
+docs/test_local_log.md
+application-dev.yml
+application-prod.yml
+application-local.yml
+application-*.yml
+!application-*.yml.example
+.env
+.env.*
+!.env.example
+
+# ===== 敏感文档 =====
+docs/test_local_log.md
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+~$*
+
+# ===== Maven wrapper jar (committed by convention) =====
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== AI harness artifacts (not project source) =====
+.agent/
+.claude/
+.screenshots/
+
+# ===== Packaged deliverables (duplicating source) =====
+deliverables/

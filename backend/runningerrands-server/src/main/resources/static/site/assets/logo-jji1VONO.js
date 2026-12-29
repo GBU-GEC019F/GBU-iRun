@@ -1,0 +1,1 @@
+var e=`/api/site/assets/logo-DAMPRMm2.png`;export{e as t};
