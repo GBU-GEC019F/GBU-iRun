@@ -1,8 +1,13 @@
 <p align="center">
-  <img src="admin/public/logo.svg" alt="小i跑腿" width="120" />
+  <img src="docs/branding/gbu-banner.png" alt="GBU 校园跑腿 · Campus Errands" width="100%" />
 </p>
 
-<h1 align="center">小i跑腿 · runningerrands</h1>
+<h1 align="center">GBU 校园跑腿 · Campus Errands</h1>
+
+<p align="center">
+  北一门外卖 · 北一门快件 · 水吧 · 湾畔小集 · 其他<br/>
+  一个账号，既能下单，也能接单成为跑腿员
+</p>
 
 <p align="center">
   <a href="README.md">中文</a>
@@ -11,14 +16,28 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-v1.0.0-blue?style=plastic" alt="release" />
-  <img src="https://img.shields.io/badge/springboot-3.2.0-brightgreen?style=plastic&logo=springboot" alt="springboot" />
-  <img src="https://img.shields.io/badge/Vue3-grey?style=plastic&logo=vue.js" alt="vue" />
+  <img src="https://img.shields.io/badge/Spring_Boot-3.2-0E00B2?style=flat-square&logo=springboot&logoColor=white" alt="springboot" />
+  <img src="https://img.shields.io/badge/Java-21-0E00B2?style=flat-square&logo=openjdk&logoColor=white" alt="java" />
+  <img src="https://img.shields.io/badge/Vue-3.5-0E00B2?style=flat-square&logo=vuedotjs&logoColor=white" alt="vue" />
+  <img src="https://img.shields.io/badge/MySQL-8.4-0E00B2?style=flat-square&logo=mysql&logoColor=white" alt="mysql" />
+  <img src="https://img.shields.io/badge/Redis-7-0E00B2?style=flat-square&logo=redis&logoColor=white" alt="redis" />
 </p>
 
 ---
 
-本项目是一个校园跑腿服务平台。平台提供从用户发布代取快递、代拿餐食、校内代办、代购物品等任务，到跑腿员接单配送完成等完整业务流程。整体项目主要包含微信小程序端（uni-app）、管理后台端（Vue 3）、服务后端（SpringBoot）。
+GBU 校园跑腿是面向校内场景的互助跑腿平台。用户发布跑腿需求，其他同学接单赚取报酬，同一账号既可以是下单人，也可以是跑腿员。项目包含用户端网页（Vue 3）、管理后台（Vue 3 + TypeScript）、微信小程序 / App（uni-app）与 Spring Boot 服务端，覆盖下单、抢单、取件、送达、确认、结算的完整闭环。
+
+针对校园场景，平台内置五类高频地点订单，发布时自动带出取件地点，减少填写成本：
+
+## 五类校园场景
+
+| 场景 | 典型需求 | 默认取件地点 | 后端任务类型 |
+|------|----------|--------------|--------------|
+| 北一门外卖 | 外卖送到宿舍楼下 | 北一门外卖柜 | 代拿餐食 / 校外餐饮 |
+| 北一门快件 | 快递驿站取件送寝 | 北一门快递驿站 | 代取快递 / 小件快递 |
+| 水吧 | 饮品代购 | 水吧 | 代购物品 / 校内代购 |
+| 湾畔小集 | 生活用品代购 | 湾畔小集 | 代购物品 / 校内代购 |
+| 其他 | 还书、打印等临时委托 | 自定义 | 通用代办 |
 
 ---
 
@@ -60,34 +79,30 @@
 
 ## 页面概览
 
+### 用户端（Web）
+
+<table>
+<tr>
+
+| 登录 | 首页 · 五类地点 | 发布订单 | 我的订单 |
+|:------:|:------:|:------:|:------:|
+| <img src="docs/imgs/gbu-site-login.png" width="190"> | <img src="docs/imgs/gbu-site-home.png" width="190"> | <img src="docs/imgs/gbu-site-publish.png" width="190"> | <img src="docs/imgs/gbu-site-orders.png" width="190"> |
+
+</tr>
+</table>
+
 ### 管理端
 
 <table>
 <tr>
 
-| 仪表盘 | 用户管理 | 认证审核 | 任务管理 |
-|:------:|:------:|:------:|:------:|
-| ![](docs/imgs/admin-dashboard.png) | ![](docs/imgs/admin-usermanage.png) | ![](docs/imgs/admin-verifymanage.png) | ![](docs/imgs/admin-taskmanage.png) |
+| 仪表盘 | 用户管理 |
+|:------:|:------:|
+| ![](docs/imgs/gbu-admin-dashboard.png) | ![](docs/imgs/gbu-admin-users.png) |
 
-| 订单管理 | 交易流水 | 系统设置 | 消息设置 |
-|:------:|:------:|:------:|:------:|
-| ![](docs/imgs/admin-ordermanage.png) | ![](docs/imgs/admin-transaction.png) | ![](docs/imgs/admin-systemmanage.png) | ![](docs/imgs/admin-notificationmanage.png) |
-
-</tr>
-</table>
-
-### 移动端
-
-<table>
-<tr>
-
-| 首页 | 任务大厅 | 任务发布 | 订单详情 |
-|:------:|:------:|:------:|:------:|
-| <img src="docs/imgs/index.jpg" width="180"> | <img src="docs/imgs/hall.jpg" width="180"> | <img src="docs/imgs/task-publish.jpg" width="180"> | <img src="docs/imgs/order-detail.jpg" width="180"> |
-
-| 订单列表 | 消息中心 | 个人中心 | 跑腿员面板 |
-|:------:|:------:|:------:|:------:|
-| <img src="docs/imgs/order-list.jpg" width="180"> | <img src="docs/imgs/message.jpg" width="180"> | <img src="docs/imgs/user-profile.jpg" width="180"> | <img src="docs/imgs/runner-dashboard.jpg" width="180"> |
+| 审核中心 | 资金流水 |
+|:------:|:------:|
+| ![](docs/imgs/gbu-admin-audit.png) | ![](docs/imgs/gbu-admin-transactions.png) |
 
 </tr>
 </table>
@@ -136,7 +151,7 @@ flowchart TD
 
     subgraph DATA["数据层 (Data)"]
         direction LR
-        MYSQL[("MySQL 8<br/>runningerrands<br/>15张表")]
+        MYSQL[("MySQL 8<br/>runningerrands<br/>16张表")]
         REDIS[("Redis 7<br/>缓存 · 分布式锁<br/>登录保护 · 验证码")]
         OSS["阿里云 OSS<br/>图片/文件存储"]
     end
@@ -164,18 +179,18 @@ flowchart TD
     SERVICE -.-> STOMP
     CONTROLLER -.-> SWAGGER
 
-    style PRESENTATION fill:#FFF0ED,stroke:#FF6B4A,stroke-width:3px
-    style BUSINESS fill:#D4F5F0,stroke:#2EC4B6,stroke-width:3px
+    style PRESENTATION fill:#ECEAFF,stroke:#0E00B2,stroke-width:3px
+    style BUSINESS fill:#F3F2FF,stroke:#4C43E0,stroke-width:3px
     style DATA fill:#EEF2FB,stroke:#5B9BD5,stroke-width:3px
-    style CROSS fill:#FFF7ED,stroke:#C8925D,stroke-width:2px
+    style CROSS fill:#F5F5F8,stroke:#8F8D88,stroke-width:2px
     style GATEWAY fill:#F5F5F0,stroke:#8F8D88,stroke-width:2px
     style CONTROLLER fill:#FFFFFF,stroke:#D4D2CC,stroke-width:1px
     style SERVICE fill:#FFFFFF,stroke:#D4D2CC,stroke-width:1px
     style MAPPER fill:#FFFFFF,stroke:#D4D2CC,stroke-width:1px
-    style INTERCEPTOR fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px
+    style INTERCEPTOR fill:#E7E5FF,stroke:#4C43E0,stroke-width:2px
     style AOP fill:#EDE9FE,stroke:#8B5CF6,stroke-width:2px
-    style MOBILE fill:#FF6B4A,color:#FFFFFF
-    style ADMIN fill:#FF6B4A,color:#FFFFFF
+    style MOBILE fill:#0E00B2,color:#FFFFFF
+    style ADMIN fill:#0E00B2,color:#FFFFFF
 ```
 
 </tr></table>
@@ -242,7 +257,25 @@ stateDiagram-v2
     end note
 ```
 
-详见 [CLAUDE.md](.claude/CLAUDE.md) 获取完整项目规范。
+详见 [docs/](docs/) 中的设计文档与数据库脚本 [backend/runningerrands.sql](backend/runningerrands.sql)。
+
+## 仓库结构
+
+```text
+GBU-campus-errands/
+├─ backend/                  Spring Boot 多模块后端
+│  ├─ runningerrands-common/     公共常量、统一返回、异常、JWT/OSS 工具
+│  ├─ runningerrands-model/      实体、DTO、VO
+│  ├─ runningerrands-server/     控制器、服务、Mapper、拦截器、切面、定时任务
+│  └─ runningerrands.sql         数据库建表脚本（16 张表）
+├─ admin/                    管理端（Vue 3 + TypeScript + Element Plus）
+├─ web/                      用户端（Vue 3 + Vite，部署路径 /api/site/）
+├─ mobile/                   小程序 / App（uni-app）
+├─ docs/                     架构与设计文档、界面截图
+├─ docker/                   Docker Compose 与环境变量示例
+├─ e2e/                      端到端测试脚本
+└─ nginx.conf                生产环境反向代理配置
+```
 
 ---
 
@@ -327,14 +360,24 @@ npm run dev          # http://localhost:3001
 
 Vite 自动将 `/api` 开头的请求代理到 `http://localhost:8080`，本地开发无需额外配置。
 
-### 4. 移动端
+### 4. 用户端（Web）
+
+```bash
+cd web
+npm install
+npm run dev          # http://localhost:3002/api/site/
+```
+
+用户端与管理端共用同一个后端，开发时通过 Vite 代理访问 `/api`；构建产物 `web/dist` 复制到后端 `src/main/resources/static/site/` 后，可直接通过 `http://localhost:8080/api/site/` 访问。
+
+### 5. 移动端
 
 1. HBuilderX 打开 `mobile/` 目录
 2. 修改 `mobile/manifest.json` 中的微信小程序 AppID（`mp-weixin.appid`）
 3. 修改 `mobile/utils/config.js` 中的后端地址（本地开发默认 `localhost:8080`）
 4. 运行 → 微信小程序
 
-### 5. 管理端 + Nginx 部署
+### 6. 管理端 + Nginx 部署
 
 ```bash
 # 1. 构建前端
@@ -559,13 +602,12 @@ bash e2e/scripts/run.sh --quick
 
 | 文档 | 说明 |
 |------|------|
-| [CLAUDE.md](.claude/CLAUDE.md) | 项目规范 + 编码约定 + 常用命令 |
-| [docs/versions/v1.0.0.md](docs/versions/v1.0.0.md) | v1.0.0 发布说明（功能全景 + 安全体系 + 已知限制） |
+| [docs/项目架构设计图.md](docs/项目架构设计图.md) | Maven 模块 + 前后端 + 技术栈架构图 |
 | [docs/changelogs/CHANGELOG.md](docs/changelogs/CHANGELOG.md) | 版本修复日志 |
 | [docs/plans/v1.1-plan.md](docs/plans/v1.1-plan.md) | 后续迭代计划 |
 | [docs/test_guide.md](docs/test_guide.md) | 测试环境部署 + E2E 测试指南 |
 | [docs/触发路径设计图.md](docs/触发路径设计图.md) | 8 张控制层 → 服务层触发路径图 |
-| [docs/项目架构设计图.md](docs/项目架构设计图.md) | Maven 模块 + 前后端 + 技术栈架构图 |
+| [backend/runningerrands.sql](backend/runningerrands.sql) | 数据库建表脚本（16 张表） |
 | [nginx.conf](nginx.conf) | 根目录 Nginx 部署配置，开箱即用 |
 | [docker/README.md](docker/README.md) | Docker 部署指南 + 预置账号 + SMS 注入 |
 | `http://localhost:8080/api/doc.html` | Swagger API 文档（启动后端后访问） |

@@ -1,8 +1,13 @@
 <p align="center">
-  <img src="admin/public/logo.svg" alt="runningerrands" width="120" />
+  <img src="docs/branding/gbu-banner.png" alt="GBU Campus Errands" width="100%" />
 </p>
 
-<h1 align="center">小i跑腿 · runningerrands</h1>
+<h1 align="center">GBU Campus Errands</h1>
+
+<p align="center">
+  North Gate Takeout · North Gate Parcel · Water Bar · Bayside Market · Others<br/>
+  One account: publish orders and accept them as a runner
+</p>
 
 <p align="center">
   <a href="README.md">中文</a>
@@ -11,14 +16,46 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-v1.0.0-blue?style=plastic" alt="release" />
-  <img src="https://img.shields.io/badge/springboot-3.2.0-brightgreen?style=plastic&logo=springboot" alt="springboot" />
-  <img src="https://img.shields.io/badge/Vue3-grey?style=plastic&logo=vue.js" alt="vue" />
+  <img src="https://img.shields.io/badge/Spring_Boot-3.2-0E00B2?style=flat-square&logo=springboot&logoColor=white" alt="springboot" />
+  <img src="https://img.shields.io/badge/Java-21-0E00B2?style=flat-square&logo=openjdk&logoColor=white" alt="java" />
+  <img src="https://img.shields.io/badge/Vue-3.5-0E00B2?style=flat-square&logo=vuedotjs&logoColor=white" alt="vue" />
+  <img src="https://img.shields.io/badge/MySQL-8.4-0E00B2?style=flat-square&logo=mysql&logoColor=white" alt="mysql" />
+  <img src="https://img.shields.io/badge/Redis-7-0E00B2?style=flat-square&logo=redis&logoColor=white" alt="redis" />
 </p>
 
 ---
 
-A campus errand-running service platform. Students publish tasks (package pickup, food delivery, campus errands, shopping proxy), and runners accept and fulfill orders. Includes a WeChat Mini Program (uni-app), admin dashboard (Vue 3), and Spring Boot backend.
+A campus errand platform built around five high-frequency campus locations. Students publish errands, other students accept them as runners, and a single account can act as both publisher and runner. The repository contains a user-facing web app (Vue 3), an admin dashboard (Vue 3 + TypeScript), a WeChat Mini Program / App (uni-app), and the Spring Boot backend.
+
+| Scenario | Typical request | Pickup spot | Backend task type |
+|----------|-----------------|-------------|-------------------|
+| North Gate takeout | Food delivered to dorm | North Gate locker | 代拿餐食 / 校外餐饮 |
+| North Gate parcel | Parcel from station to dorm | North Gate parcel station | 代取快递 / 小件快递 |
+| Water bar | Drinks purchase | Water bar | 代购物品 / 校内代购 |
+| Bayside market | Daily supplies purchase | Bayside market | 代购物品 / 校内代购 |
+| Others | Book return, printing, etc. | Custom | 通用代办 |
+
+## Screenshots
+
+<table>
+<tr>
+
+| Sign in | Home · five locations | Publish | My orders |
+|:------:|:------:|:------:|:------:|
+| <img src="docs/imgs/gbu-site-login.png" width="190"> | <img src="docs/imgs/gbu-site-home.png" width="190"> | <img src="docs/imgs/gbu-site-publish.png" width="190"> | <img src="docs/imgs/gbu-site-orders.png" width="190"> |
+
+</tr>
+</table>
+
+<table>
+<tr>
+
+| Dashboard | Users |
+|:------:|:------:|
+| ![](docs/imgs/gbu-admin-dashboard.png) | ![](docs/imgs/gbu-admin-users.png) |
+
+</tr>
+</table>
 
 ---
 
@@ -58,42 +95,6 @@ A campus errand-running service platform. Students publish tasks (package pickup
 
 ---
 
-## Screenshots
-
-### Admin Dashboard
-
-<table>
-<tr>
-
-| Dashboard | User Management | Verification | Task Management |
-|:------:|:------:|:------:|:------:|
-| ![](docs/imgs/admin-dashboard.png) | ![](docs/imgs/admin-usermanage.png) | ![](docs/imgs/admin-verifymanage.png) | ![](docs/imgs/admin-taskmanage.png) |
-
-| Order Management | Transactions | System Settings | Notifications |
-|:------:|:------:|:------:|:------:|
-| ![](docs/imgs/admin-ordermanage.png) | ![](docs/imgs/admin-transaction.png) | ![](docs/imgs/admin-systemmanage.png) | ![](docs/imgs/admin-notificationmanage.png) |
-
-</tr>
-</table>
-
-### Mobile
-
-<table>
-<tr>
-
-| Home | Task Hall | Publish Task | Order Detail |
-|:------:|:------:|:------:|:------:|
-| <img src="docs/imgs/index.jpg" width="180"> | <img src="docs/imgs/hall.jpg" width="180"> | <img src="docs/imgs/task-publish.jpg" width="180"> | <img src="docs/imgs/order-detail.jpg" width="180"> |
-
-| Order List | Messages | Profile | Runner Dashboard |
-|:------:|:------:|:------:|:------:|
-| <img src="docs/imgs/order-list.jpg" width="180"> | <img src="docs/imgs/message.jpg" width="180"> | <img src="docs/imgs/user-profile.jpg" width="180"> | <img src="docs/imgs/runner-dashboard.jpg" width="180"> |
-
-</tr>
-</table>
-
----
-
 ## Project Structure
 
 ```
@@ -123,6 +124,7 @@ runningerrands/
 │       ├── composables/                 # useCountUp, usePageEnter (GSAP animations)
 │       ├── utils/                       # request.ts (Axios + dual-token refresh queue)
 │       └── styles/theme.css             # CSS design tokens
+├── web/                                 # Vue 3 user-facing web app (served at /api/site/)
 ├── mobile/                              # uni-app (Vue 3) WeChat Mini Program
 │   ├── pages.json                       # 33 pages + 5-tab glassmorphism TabBar
 │   ├── api/index.js                     # 10 API modules barrel export
@@ -134,8 +136,8 @@ runningerrands/
 │   │   ├── draft-save.js                # Form draft auto-save composable
 │   │   └── ...                          # Additional utility modules
 │   └── components/                      # custom-navbar, custom-tabbar, pay-password-dialog, etc.
-├── docs/                                # Development docs & work logs
-└── .agent/                              # AI agent definitions (init, code-reviewer, security-auditor, etc.)
+├── docs/                                # Architecture docs & screenshots
+└── nginx.conf                           # Production reverse proxy config
 ```
 
 ---
